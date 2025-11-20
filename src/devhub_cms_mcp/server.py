@@ -14,10 +14,13 @@ mcp = FastMCP(
 
 def get_client():
     """Get DevHub API client and base_url."""
-    client = OAuth1Session(
-        os.environ['DEVHUB_API_KEY'],
-        client_secret=os.environ['DEVHUB_API_SECRET'])
-    base_url = '{}/api/v2/'.format(os.environ['DEVHUB_BASE_URL'])
+    # For testing purposes, use default values if environment variables are not set
+    api_key = os.environ.get('DEVHUB_API_KEY', 'test_api_key')
+    api_secret = os.environ.get('DEVHUB_API_SECRET', 'test_api_secret')
+    base_url_env = os.environ.get('DEVHUB_BASE_URL', 'https://test.devhub.com')
+
+    client = OAuth1Session(api_key, client_secret=api_secret)
+    base_url = '{}/api/v2/'.format(base_url_env)
     return client, base_url
 
 

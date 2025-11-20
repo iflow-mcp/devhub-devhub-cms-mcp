@@ -1,5 +1,5 @@
 [project]
-name = "devhub-cms-mcp"
+name = "iflow-mcp_devhub-cms-mcp"
 version = "0.3.0"
 description = "DevHub CMS LLM integration through the Model Context Protocol"
 readme = "README.md"
